@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#4caf72">
+<meta name="apple-mobile-web-app-title" content="電卓">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%235bc97f'/%3E%3Cstop offset='100%25' style='stop-color:%233a9e5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='256' cy='256' r='256' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='220' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='2'/%3E%3Cg transform='translate(145,155)' stroke='white' stroke-width='22' stroke-linecap='round'%3E%3Cline x1='0' y1='38' x2='76' y2='38'/%3E%3Cline x1='38' y1='0' x2='38' y2='76'/%3E%3C/g%3E%3Cg transform='translate(291,155)' stroke='white' stroke-width='22' stroke-linecap='round'%3E%3Cline x1='0' y1='38' x2='76' y2='38'/%3E%3C/g%3E%3Cg transform='translate(145,281)' stroke='white' stroke-width='22' stroke-linecap='round'%3E%3Cline x1='0' y1='0' x2='76' y2='76'/%3E%3Cline x1='76' y1='0' x2='0' y2='76'/%3E%3C/g%3E%3Cg transform='translate(291,281)' stroke='white' stroke-width='22' stroke-linecap='round'%3E%3Cline x1='0' y1='22' x2='76' y2='22'/%3E%3Cline x1='0' y1='54' x2='76' y2='54'/%3E%3C/g%3E%3C/svg%3E">
+<title>電卓</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=fbd0AI3Hlg9xRti4FXgAWwEvo93-Vxz0agzDLFiSeQK0u2ktHXBh4f0QaYBdtVGAOLXqFAwpQ4Kuledh2zXc66jiSMV_FJnOEdkyl2DoSei57QW5EKhK-ImY0T6LPRhghB5jRLcrTpLOBfJnnPFr9MIlFGc7_w3toF2cuVwkF-1QzTrldJJ9qlnIYkBIjYoIy2u27I2jl5P-GtvV-GtvwmCR-1rllq8n2utO-CF6FrHLlK-z9lFKn3xV0gtYcUKtQFRSR6ZNQIOJyHVemzNKJVqHjXh6JvjpJordza23oxo5hNspOwBfNzINqfaqQCBzaJg-KDZVTujr3nK46ElxxNRvySWPWwdUlZPc7YXvEoFLreA1ZhrkkHjERVcAtS7whiMesujgT7H8dSs1Qx1qzbfyl8NAagNnU-JYpkNj-Ko_M9XYFqUEXr4zTPj_fMvUiakQOMjGBIdqvpHuAaWcKNa06MvhjvEdYSVs7jjpZzy02j0j_nv1pYIRwXdXZe4oOuQbgLhOO8kokkfaYjcX913LCDLYdP8iUvxIx4S3aR4utZqIgVfeRuRtoZc6f70RlgDHRW9p325miqVqrRzAiGgxoKq5vG1yuJt--xn_Gw9cLBRH3dqpB87zP3xcInck4Ec1nw9OtCPFJMZWnKGOIrD6Ch8y2Uw21Qxp_ns-ex3XGaDJQPZeMwRXx3uAeFAzaxdi8vuztPqJi10r6bbJwpN87NQl-jZAPPXRuDhjoltCPOu0-nSqPlKGf46lqxt6YqMWy8lFB9pqHabxX9nQom7vttHyCn5aTTg4M8WH9itbX5D6P5gRzlgJ-oGJwPpCi44St94bEQeYyw76-5yalsbGY62SlF8QHeYxa_aot5uxUGDPENPUof3LXrqVVFmR04TnEzUcbMhJt2kj_jLDLo_A3cpyd-KaOq5ftieq06BuFIITm7WP5WL8gvzPlFcGl_U-IplJfXazfhVQp2nK9KpUlA64ScjpN5zSsxQEgY6zmlsDye9AFoE6Eck3fRsCVbT3IaKjdRDa4k1RFd6cedb4g-AO2LsS1JOVhFlsepbU5Ky4hHYpzrSpdfJC2bEhnvciWCLbyre3Cr230poVVOx7XAUSQRrjN1hnWm9ipo-C_PG8cCmyNanqGdeBjTivPux2YivOdjv6lLmAYkIGc84pPz-bD36k8648M1KY7sQPclI7M5Nb2uV3H2s06iquSl1sepY8xxh4W6e0cG0ybmUuLdnAyAJZqq8OefBnLrW6aKPgQziIxl1DLm481TzMKzMNvRzy1QQSloUnZeK__KNQ2Ha0SAKlQpEQzhK8oR9NCL5Lm08sOdgElbCVWgwEHhzPTfJyacIvOtnpPtCs1LE2PvbGCACfplAZ2ScFdjVc6lhgtbeE0QhSHzIQ7e5CQeKR7haDTrjyj3lDGOMPFk3AskQLvqJImvdP5Uub4zBUNiAviE-Z_RM3FyM4vnV0a8GNIFxedooPfczn68wWoFryNzx3X8_m99rzXqQw_ERcu3ittNj6waLFd8jayi2eoVnPBbLqyxegHuMODmvHoPPwF79RbIfsRYdlXgBT-5bbTU4huMnZAUVboGhEarfXHch8y1nfRH4epH6t-dH21LTyrniOuQjAf9dzmGtwEJ5M8LRGVDAhvSug5f000bLj2dH3Zb0GoVUH4NRHr0J19fRSzgO3yh8nDwhuV3ltnRg" nonce="ec321c3d34e41e6f20b9f2403b0d6d1e" charset="UTF-8"></script><style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#e8e8ec;
+  --surface:#f2f2f6;
+  --disp-bg:#4caf72;
+  --disp-text:#fff;
+  --btn-bg:#ffffff;
+  --btn-shadow:0 2px 8px rgba(0,0,0,0.10),0 0 0 1px rgba(0,0,0,0.04);
+  --btn-active-shadow:inset 0 2px 6px rgba(0,0,0,0.13);
+  --op-bg:#ffffff;
+  --op-text:#333;
+  --eq-bg:#4caf72;
+  --eq-text:#fff;
+  --fn-bg:#e2e2e8;
+  --fn-text:#555;
+  --tax-add-bg:#d6f0e0;
+  --tax-add-text:#2a7a4a;
+  --tax-rm-bg:#fde8e8;
+  --tax-rm-text:#a03030;
+  --fuel-bg:#e8f0fd;
+  --fuel-text:#2a50a0;
+  --text:#222;
+  --dim:#999;
+  --trash-bg:rgba(0,0,0,0.06);
+  --trash-border:rgba(0,0,0,0.15);
+  --radius:16px;
+  --free-h:160px;
+}
+html,body{
+  height:100%;background:var(--bg);
+  font-family:'Outfit',sans-serif;
+  overflow:hidden;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+body{display:flex;justify-content:center;align-items:center;}
+
+.app{
+  width:100%;max-width:430px;
+  height:100dvh;max-height:880px;
+  display:flex;flex-direction:column;
+  background:var(--surface);
+  overflow:hidden;
+  position:relative;
+}
+
+/* ===== FREE SPACE ===== */
+.free-space{
+  flex:0 0 var(--free-h);
+  position:relative;
+  background:var(--bg);
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  overflow:hidden;
+}
+.trash-zone{
+  position:absolute;top:8px;right:8px;
+  width:40px;height:40px;
+  border-radius:12px;
+  background:var(--trash-bg);
+  border:1.5px dashed var(--trash-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;z-index:5;
+  transition:background 0.18s,border-color 0.18s,transform 0.18s;
+}
+.trash-zone.hover{
+  background:rgba(200,60,60,0.15);border-color:rgba(200,60,60,0.5);
+  transform:scale(1.18);
+}
+.trash-zone.hover svg{stroke:rgba(180,40,40,0.8);}
+
+.float-chip{
+  position:absolute;
+  background:#fff;
+  border-radius:12px;
+  padding:6px 14px;
+  font-size:17px;font-weight:500;
+  color:var(--text);
+  box-shadow:0 4px 16px rgba(0,0,0,0.14),0 0 0 1px rgba(0,0,0,0.06);
+  cursor:grab;
+  touch-action:none;
+  z-index:10;
+  transition:box-shadow 0.15s,transform 0.15s;
+  white-space:nowrap;
+}
+.float-chip.dragging-chip{
+  box-shadow:0 12px 36px rgba(0,0,0,0.22),0 0 0 1px rgba(0,0,0,0.08);
+  transform:scale(1.07) rotate(-1.5deg);
+  z-index:50;
+  cursor:grabbing;
+}
+
+/* ===== DISPLAY ===== */
+.display-wrap{
+  flex:0 0 auto;
+  background:var(--disp-bg);
+  padding:10px 18px 12px;
+  position:relative;
+}
+.formula-scroll{
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  white-space:nowrap;min-height:18px;
+  direction:rtl;
+}
+.formula-scroll::-webkit-scrollbar{display:none;}
+.formula-inner{
+  display:inline-block;direction:ltr;
+  font-size:12px;color:rgba(255,255,255,0.7);
+  letter-spacing:0.03em;
+}
+.display-main{
+  font-size:clamp(38px,10vw,54px);font-weight:300;
+  color:var(--disp-text);text-align:right;
+  letter-spacing:-0.02em;line-height:1.1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  margin-top:2px;
+  transition:color 0.12s,transform 0.08s;
+}
+.display-main.flash{color:rgba(255,255,255,0.6);transform:scale(1.03);}
+.display-wrap.drag-ready .display-main{
+  text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4);
+  text-underline-offset:4px;
+}
+
+/* ===== BUTTONS ===== */
+.buttons{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  grid-template-rows:repeat(5,1fr);
+  gap:7px;padding:9px;
+}
+.btn{
+  border:none;border-radius:var(--radius);
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(18px,5vw,26px);
+  font-weight:500;cursor:pointer;
+  background:var(--btn-bg);
+  color:var(--text);
+  box-shadow:var(--btn-shadow);
+  transition:transform 0.07s,box-shadow 0.07s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;
+  letter-spacing:-0.01em;line-height:1;
+}
+.btn:active{transform:scale(0.91);box-shadow:var(--btn-active-shadow);}
+
+/* 数字ボタン: 文字大きく */
+.btn-num{
+  border-radius:var(--radius);
+  font-size:clamp(24px,6.5vw,34px);
+  font-weight:600;
+}
+
+/* operator buttons */
+.btn-op{
+  background:var(--op-bg);color:#444;
+  font-size:clamp(20px,5.5vw,30px);font-weight:400;
+}
+/* equals */
+.btn-eq{
+  background:var(--eq-bg);color:var(--eq-text);
+  font-size:clamp(22px,6vw,32px);font-weight:400;
+  box-shadow:0 4px 16px rgba(76,175,114,0.35);
+}
+.btn-eq:active{box-shadow:0 1px 4px rgba(76,175,114,0.2);}
+/* fn row */
+.btn-fn{
+  background:var(--fn-bg);color:var(--fn-text);
+  font-size:clamp(24px,6.5vw,34px);font-weight:500;
+}
+/* clear */
+.btn-clear{
+  background:var(--fn-bg);color:#c0392b;
+  font-size:clamp(24px,6.5vw,34px);font-weight:600;
+}
+/* tax */
+.btn-tax-add{
+  background:var(--tax-add-bg);color:var(--tax-add-text);
+  font-size:clamp(11px,3vw,14px);font-weight:600;line-height:1.3;
+}
+.btn-tax-rm{
+  background:var(--tax-rm-bg);color:var(--tax-rm-text);
+  font-size:clamp(11px,3vw,14px);font-weight:600;line-height:1.3;
+}
+/* fuel */
+.btn-fuel{
+  background:var(--fuel-bg);color:var(--fuel-text);
+  font-size:clamp(11px,3vw,14px);font-weight:600;line-height:1.3;
+}
+
+/* ===== TAX RATE POPUP ===== */
+.tax-popup{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;
+  align-items:flex-end;justify-content:center;
+}
+.tax-popup.open{display:flex;}
+.tax-box{
+  background:#fff;border-radius:22px 22px 0 0;
+  width:100%;max-width:430px;padding:22px 20px 36px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.tax-box h3{font-size:13px;color:#888;letter-spacing:0.12em;text-align:center;font-weight:500;}
+.tax-rate-row{display:flex;gap:8px;}
+.tax-rate-btn{
+  flex:1;border:2px solid #e0e0e0;border-radius:12px;
+  padding:12px;font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;
+  background:#fff;color:#444;cursor:pointer;transition:all 0.15s;
+}
+.tax-rate-btn.active{border-color:var(--eq-bg);color:var(--eq-bg);background:#edf7f1;}
+.tax-custom-row{display:flex;align-items:center;gap:8px;}
+.tax-custom-input{
+  flex:1;border:2px solid #e0e0e0;border-radius:12px;
+  padding:11px 14px;font-family:'Outfit',sans-serif;font-size:18px;
+  color:#333;outline:none;text-align:right;
+  -webkit-appearance:none;
+}
+.tax-custom-input:focus{border-color:var(--eq-bg);}
+.tax-unit{font-size:16px;color:#888;font-weight:500;}
+.tax-confirm-btn{
+  border:none;border-radius:12px;padding:13px;
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;
+  background:var(--eq-bg);color:#fff;cursor:pointer;letter-spacing:0.06em;
+}
+
+/* ===== FUEL PANEL ===== */
+.fuel-panel{
+  display:none;position:absolute;inset:0;
+  background:var(--bg);z-index:20;
+  flex-direction:column;justify-content:center;
+  padding:14px 16px;gap:8px;
+}
+.fuel-panel.open{display:flex;}
+.fuel-panel-title{
+  font-size:11px;font-weight:600;color:#888;letter-spacing:0.12em;text-align:center;
+}
+.fuel-panel-display{
+  background:#fff;border-radius:12px;
+  padding:10px 16px;text-align:right;
+  box-shadow:0 1px 6px rgba(0,0,0,0.08);
+}
+.fuel-panel-label{font-size:10px;color:#aaa;letter-spacing:0.1em;}
+.fuel-panel-val{font-size:32px;font-weight:300;color:#222;line-height:1.15;min-height:38px;}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:80px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:rgba(30,30,30,0.88);
+  border-radius:20px;padding:8px 18px;
+  font-size:12px;color:#fff;letter-spacing:0.05em;
+  opacity:0;transition:opacity 0.2s,transform 0.2s;
+  pointer-events:none;white-space:nowrap;z-index:300;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* drag ghost */
+.drag-ghost{
+  position:fixed;pointer-events:none;z-index:500;
+  background:#fff;border-radius:12px;padding:6px 14px;
+  font-family:'Outfit',sans-serif;font-size:17px;font-weight:500;color:#222;
+  box-shadow:0 12px 36px rgba(0,0,0,0.22);
+  opacity:0.92;transform:scale(1.07) rotate(-2deg);
+  display:none;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Free Space -->
+  <div class="free-space" id="freeSpace">
+    <div class="trash-zone" id="trashZone">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14H6L5 6"/>
+        <path d="M10 11v6M14 11v6"/>
+        <path d="M9 6V4h6v2"/>
+      </svg>
+    </div>
+
+    <!-- Fuel Panel (inside free space) -->
+    <div class="fuel-panel" id="fuelPanel">
+      <div class="fuel-panel-title" id="fuelPanelTitle">燃費計算　① 走行距離</div>
+      <div class="fuel-panel-display" id="fuelPanelDisplay">
+        <div class="fuel-panel-label" id="fuelPanelLabel">走行距離 (km)</div>
+        <div class="fuel-panel-val" id="fuelPanelVal">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Display -->
+  <div class="display-wrap" id="displayWrap">
+    <div class="formula-scroll" id="formulaScroll">
+      <div class="formula-inner" id="formulaInner"></div>
+    </div>
+    <div class="display-main" id="display">0</div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <!-- Row 1 -->
+    <button class="btn btn-clear" onclick="clearAll()">C</button>
+    <button class="btn btn-fn"    onclick="toggleSign()">+/−</button>
+    <button class="btn btn-fn"    onclick="percent()">%</button>
+    <button class="btn btn-op"    onclick="inputOp('÷')">÷</button>
+    <button class="btn btn-fn"    onclick="backspace()" style="font-size:clamp(24px,6.5vw,34px);">⌫</button>
+    <!-- Row 2 -->
+    <button class="btn btn-num" onclick="inputNum('7')">7</button>
+    <button class="btn btn-num" onclick="inputNum('8')">8</button>
+    <button class="btn btn-num" onclick="inputNum('9')">9</button>
+    <button class="btn btn-op" onclick="inputOp('×')">×</button>
+    <button class="btn btn-tax-add" id="taxAddBtn" onclick="taxAdd()" oncontextmenu="openTaxMenu(event)">税込<br>+TAX</button>
+    <!-- Row 3 -->
+    <button class="btn btn-num" onclick="inputNum('4')">4</button>
+    <button class="btn btn-num" onclick="inputNum('5')">5</button>
+    <button class="btn btn-num" onclick="inputNum('6')">6</button>
+    <button class="btn btn-op" onclick="inputOp('−')">−</button>
+    <button class="btn btn-tax-rm" id="taxRmBtn" onclick="taxRemove()" oncontextmenu="openTaxMenu(event)">税抜<br>−TAX</button>
+    <!-- Row 4 -->
+    <button class="btn btn-num" onclick="inputNum('1')">1</button>
+    <button class="btn btn-num" onclick="inputNum('2')">2</button>
+    <button class="btn btn-num" onclick="inputNum('3')">3</button>
+    <button class="btn btn-op" onclick="inputOp('+')">+</button>
+    <button class="btn btn-fuel" onclick="openFuel()">燃費<br>計算</button>
+    <!-- Row 5 -->
+    <button class="btn btn-num" onclick="inputNum('0')">0</button>
+    <button class="btn btn-num" onclick="inputDoubleZero()">00</button>
+    <button class="btn btn-num" onclick="inputDot()" style="font-size:clamp(24px,6.5vw,34px);font-weight:400;">.</button>
+    <button class="btn btn-eq" style="grid-column:span 2;" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<!-- Tax Rate Popup -->
+<div class="tax-popup" id="taxPopup">
+  <div class="tax-box">
+    <h3>消費税率を変更</h3>
+    <div class="tax-rate-row">
+      <button class="tax-rate-btn" onclick="setTaxRate(8)">8%</button>
+      <button class="tax-rate-btn" onclick="setTaxRate(10)">10%</button>
+      <button class="tax-rate-btn" onclick="setTaxRate(15)">15%</button>
+    </div>
+    <div class="tax-custom-row">
+      <input class="tax-custom-input" id="taxCustomInput" type="number" inputmode="decimal" placeholder="カスタム" min="0" max="99">
+      <span class="tax-unit">%</span>
+    </div>
+    <button class="tax-confirm-btn" onclick="confirmTaxRate()">設定する</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<!-- Drag ghost -->
+<div class="drag-ghost" id="dragGhost"></div>
+
+<script>
+// ===== STATE =====
+let current = '0';
+let prev = null;
+let op = null;
+let justCalc = false;
+let waitingForOperand = false;
+let formulaHistory = '';
+let taxRate = 0.10;
+let chips = [];
+let chipIdCounter = 0;
+
+const dispEl   = document.getElementById('display');
+const fInner   = document.getElementById('formulaInner');
+const fScroll  = document.getElementById('formulaScroll');
+const freeSpace= document.getElementById('freeSpace');
+const trashZone= document.getElementById('trashZone');
+const ghost    = document.getElementById('dragGhost');
+
+// ===== FORMAT =====
+function fmt(val) {
+  const n = parseFloat(val);
+  if (isNaN(n)) return String(val);
+  const s = String(val);
+  if (s.includes('.')) return s;
+  if (Math.abs(n) < 1e13) return n.toLocaleString('ja-JP');
+  return n.toExponential(4);
+}
+
+// ===== DISPLAY =====
+function updateDisp() {
+  dispEl.textContent = waitingForOperand ? '' : fmt(current);
+  fInner.textContent = formulaHistory;
+  fScroll.scrollLeft = fScroll.scrollWidth;
+}
+function flash() {
+  dispEl.classList.remove('flash');
+  void dispEl.offsetWidth;
+  dispEl.classList.add('flash');
+  setTimeout(()=>dispEl.classList.remove('flash'),200);
+}
+
+// ===== CORE CALC =====
+function inputNum(n) {
+  if (justCalc || waitingForOperand) {
+    current = n;
+    if (justCalc) formulaHistory = '';
+    justCalc = false; waitingForOperand = false;
+  } else if (current === '0') current = n;
+  else if (current.replace('-','').length < 12) current += n;
+  updateDisp();
+}
+function inputDoubleZero() {
+  if (justCalc || waitingForOperand) {
+    current = '0';
+    if (justCalc) formulaHistory = '';
+    justCalc = false; waitingForOperand = false; updateDisp(); return;
+  }
+  if (current === '0') return;
+  if (current.replace('-','').length < 11) current += '00';
+  updateDisp();
+}
+function inputDot() {
+  if (justCalc || waitingForOperand) {
+    current = '0.';
+    if (justCalc) formulaHistory = '';
+    justCalc = false; waitingForOperand = false;
+  } else if (!current.includes('.')) current += '.';
+  updateDisp();
+}
+function inputOp(o) {
+  if (prev !== null && op && !waitingForOperand) {
+    const res = compute();
+    if (isNaN(res)) { current='エラー'; prev=null; op=null; updateDisp(); return; }
+    formulaHistory += ' ' + fmt(parseFloat(current)) + ' ' + o;
+    prev = res; current = String(res);
+  } else {
+    formulaHistory = fmt(parseFloat(current)) + ' ' + o;
+    prev = parseFloat(current);
+  }
+  op = o; justCalc = false; waitingForOperand = true;
+  updateDisp();
+}
+function compute() {
+  const a = parseFloat(prev), b = parseFloat(current);
+  if (op==='+') return rnd(a+b);
+  if (op==='−') return rnd(a-b);
+  if (op==='×') return rnd(a*b);
+  if (op==='÷') return b===0 ? NaN : rnd(a/b);
+  return b;
+}
+function rnd(n){ return Math.round(n*1e10)/1e10; }
+function calculate() {
+  if (prev===null||op===null) return;
+  const bStr = fmt(parseFloat(current));
+  const res = compute();
+  if (isNaN(res)) { current='エラー'; prev=null; op=null; formulaHistory=''; updateDisp(); return; }
+  formulaHistory += ' ' + bStr + ' =';
+  current = String(res);
+  prev=null; op=null; justCalc=true; waitingForOperand=false;
+  flash(); updateDisp();
+}
+function clearAll() {
+  current='0'; prev=null; op=null; justCalc=false; waitingForOperand=false; formulaHistory='';
+  updateDisp();
+}
+function backspace() {
+  if (justCalc||current==='エラー') { clearAll(); return; }
+  current = current.length>1 ? current.slice(0,-1) : '0';
+  updateDisp();
+}
+function toggleSign() {
+  if (current==='0'||current==='エラー') return;
+  current = current.startsWith('-') ? current.slice(1) : '-'+current;
+  updateDisp();
+}
+function percent() {
+  const n = parseFloat(current);
+  if (isNaN(n)) return;
+  formulaHistory += (formulaHistory?'':fmt(n)) + '%';
+  current = String(rnd(n/100));
+  justCalc = true; updateDisp();
+}
+
+// ===== TAX =====
+function taxAdd() {
+  const n = parseFloat(current);
+  if (isNaN(n)) return;
+  const pct = Math.round(taxRate*100);
+  const res = rnd(n*(1+taxRate));
+  formulaHistory = fmt(n) + ` ×${1+taxRate}(税込${pct}%) =`;
+  current = String(res); justCalc=true; flash();
+  showToast(`税込 +${pct}% → ${fmt(res)}`);
+  updateDisp();
+}
+function taxRemove() {
+  const n = parseFloat(current);
+  if (isNaN(n)) return;
+  const pct = Math.round(taxRate*100);
+  const res = rnd(n/(1+taxRate));
+  formulaHistory = fmt(n) + ` ÷${1+taxRate}(税抜${pct}%) =`;
+  current = String(res); justCalc=true; flash();
+  showToast(`税抜 −${pct}% → ${fmt(res)}`);
+  updateDisp();
+}
+
+let taxLongTimer;
+['taxAddBtn','taxRmBtn'].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener('touchstart', e=>{
+    taxLongTimer = setTimeout(()=>openTaxMenu(e), 600);
+  },{passive:true});
+  el.addEventListener('touchend',()=>clearTimeout(taxLongTimer));
+  el.addEventListener('touchmove',()=>clearTimeout(taxLongTimer),{passive:true});
+});
+function openTaxMenu(e) {
+  if(e && e.preventDefault) e.preventDefault();
+  clearTimeout(taxLongTimer);
+  document.querySelectorAll('.tax-rate-btn').forEach(b=>{
+    b.classList.toggle('active', parseFloat(b.textContent)===Math.round(taxRate*100));
+  });
+  document.getElementById('taxCustomInput').value = '';
+  document.getElementById('taxPopup').classList.add('open');
+}
+function setTaxRate(pct) {
+  taxRate = pct/100;
+  document.querySelectorAll('.tax-rate-btn').forEach(b=>{
+    b.classList.toggle('active', parseFloat(b.textContent)===pct);
+  });
+  updateTaxBtnLabels();
+}
+function confirmTaxRate() {
+  const v = parseFloat(document.getElementById('taxCustomInput').value);
+  if (!isNaN(v) && v > 0) { taxRate = v/100; updateTaxBtnLabels(); }
+  document.getElementById('taxPopup').classList.remove('open');
+  showToast(`消費税率を ${Math.round(taxRate*100)}% に設定しました`);
+}
+function updateTaxBtnLabels() {
+  const pct = Math.round(taxRate*100);
+  document.getElementById('taxAddBtn').innerHTML = `税込<br>+${pct}%`;
+  document.getElementById('taxRmBtn').innerHTML  = `税抜<br>−${pct}%`;
+}
+document.getElementById('taxPopup').addEventListener('click',e=>{
+  if(e.target===e.currentTarget) document.getElementById('taxPopup').classList.remove('open');
+});
+
+// ===== FUEL =====
+let fuelStep = 0;
+let fuelDistVal = '';
+let fuelLitVal  = '';
+let fuelMode = false;
+const origBtnHandlers = [];
+
+function openFuel() {
+  fuelStep = 1; fuelDistVal = ''; fuelLitVal = '';
+  fuelMode = true;
+  renderFuelPanel();
+  document.getElementById('fuelPanel').classList.add('open');
+  overrideButtons();
+}
+
+function closeFuel() {
+  document.getElementById('fuelPanel').classList.remove('open');
+  fuelStep = 0; fuelMode = false;
+  restoreButtons();
+}
+
+function renderFuelPanel() {
+  const title  = document.getElementById('fuelPanelTitle');
+  const label  = document.getElementById('fuelPanelLabel');
+  const valEl  = document.getElementById('fuelPanelVal');
+
+  if (fuelStep === 1) {
+    title.textContent = '燃費計算　① 走行距離 → 入力して＝で次へ';
+    label.textContent = '走行距離 (km)';
+    valEl.textContent = fuelDistVal || '0';
+  } else if (fuelStep === 2) {
+    title.textContent = '燃費計算　② 給油量 → 入力して＝で計算';
+    label.textContent = '給油量 (L)';
+    valEl.textContent = fuelLitVal || '0';
+  }
+  overrideButtons();
+}
+
+function overrideButtons() {
+  const btns = document.querySelectorAll('.buttons .btn');
+  if (origBtnHandlers.length === 0) {
+    btns.forEach(b => origBtnHandlers.push(b.getAttribute('onclick')));
+  }
+
+  const numMap = {'7':'7','8':'8','9':'9','4':'4','5':'5','6':'6','1':'1','2':'2','3':'3','0':'0'};
+  btns.forEach(b => {
+    const txt = b.textContent.trim();
+    if (numMap[txt]) b.setAttribute('onclick', `fuelKey('${txt}')`);
+  });
+
+  const btn00 = [...btns].find(b=>b.textContent.trim()==='00');
+  if (btn00) btn00.setAttribute('onclick', "fuelKey('00')");
+
+  const btnDot = [...btns].find(b=>b.textContent.trim()==='.');
+  if (btnDot) btnDot.setAttribute('onclick', "fuelKey('.')");
+
+  const btnC = [...btns].find(b=>b.textContent.trim()==='C');
+  if (btnC) btnC.setAttribute('onclick', 'closeFuel()');
+
+  const btnBs = [...btns].find(b=>b.textContent.trim()==='⌫');
+  if (btnBs) btnBs.setAttribute('onclick', "fuelKey('⌫')");
+
+  const btnEq = [...btns].find(b=>b.classList.contains('btn-eq'));
+  if (btnEq) {
+    if (fuelStep === 1) btnEq.setAttribute('onclick', 'fuelDistNext()');
+    else if (fuelStep === 2) btnEq.setAttribute('onclick', 'fuelLitCalc()');
+  }
+
+  ['+','−','×','÷','%','+/−'].forEach(sym=>{
+    const b = [...btns].find(b=>b.textContent.trim()===sym);
+    if (b) b.setAttribute('onclick','');
+  });
+  document.getElementById('taxAddBtn').setAttribute('onclick','');
+  document.getElementById('taxRmBtn').setAttribute('onclick','');
+  document.querySelector('.btn-fuel').setAttribute('onclick','');
+}
+
+function restoreButtons() {
+  if (origBtnHandlers.length === 0) return;
+  const btns = document.querySelectorAll('.buttons .btn');
+  btns.forEach((b,i) => {
+    if (origBtnHandlers[i]) b.setAttribute('onclick', origBtnHandlers[i]);
+  });
+  document.getElementById('taxAddBtn').setAttribute('onclick','taxAdd()');
+  document.getElementById('taxRmBtn').setAttribute('onclick','taxRemove()');
+  document.querySelector('.btn-fuel').setAttribute('onclick','openFuel()');
+}
+
+function fuelKey(k) {
+  const isStep1 = fuelStep === 1;
+  let v = isStep1 ? fuelDistVal : fuelLitVal;
+  if (k === '⌫') { v = v.length > 1 ? v.slice(0,-1) : ''; }
+  else if (k === '.') { if (!v.includes('.')) v += '.'; }
+  else if (k === '00') { if (v !== '' && v !== '0') v += '00'; }
+  else if (v.replace('.','').length < 8) v += k;
+  if (isStep1) fuelDistVal = v; else fuelLitVal = v;
+  document.getElementById('fuelPanelVal').textContent = v || '0';
+}
+
+function fuelDistNext() {
+  const d = parseFloat(fuelDistVal);
+  if (isNaN(d) || d <= 0) { showToast('走行距離を入力してください'); return; }
+  fuelStep = 2; renderFuelPanel();
+}
+
+// ===== 修正: 給油量 = で即結果を電卓に反映・パネルを閉じる =====
+function fuelLitCalc() {
+  const l = parseFloat(fuelLitVal);
+  if (isNaN(l) || l <= 0) { showToast('給油量を入力してください'); return; }
+  const d = parseFloat(fuelDistVal);
+  const res = rnd(d / l);
+  current = String(res);
+  formulaHistory = `燃費: ${d}km ÷ ${l}L = ${res.toFixed(2)} km/L`;
+  justCalc = true;
+  flash();
+  updateDisp();
+  closeFuel();
+  showToast(`燃費 ${res.toFixed(2)} km/L`);
+}
+
+// ===== FLOAT CHIPS =====
+function createChip(val) {
+  const n = parseFloat(val);
+  if (isNaN(n)) return;
+  if (chips.length >= 8) { showToast('メモは8つまでです'); return; }
+
+  const fs = freeSpace.getBoundingClientRect();
+  const cx = 60 + Math.random() * (fs.width  - 140);
+  const cy = 50 + Math.random() * (fs.height - 80);
+
+  const el = document.createElement('div');
+  el.className = 'float-chip';
+  el.textContent = fmt(n);
+  el.style.left = cx + 'px';
+  el.style.top  = cy + 'px';
+
+  const chip = { id: ++chipIdCounter, val: n, x: cx, y: cy, el };
+  chips.push(chip);
+  freeSpace.appendChild(el);
+  attachChipDrag(el, chip);
+  // 電卓側をクリア
+  current = '0'; prev = null; op = null; justCalc = false; waitingForOperand = false; formulaHistory = '';
+  updateDisp();
+  showToast(fmt(n) + ' をメモしました');
+}
+
+function attachChipDrag(el, chip) {
+  let startX, startY, chipStartX, chipStartY;
+  let moved = false;
+
+  el.addEventListener('touchstart', e => {
+    e.stopPropagation();
+    const t = e.touches[0];
+    startX = t.clientX; startY = t.clientY;
+    chipStartX = parseFloat(el.style.left);
+    chipStartY = parseFloat(el.style.top);
+    moved = false;
+    el.classList.add('dragging-chip');
+  }, { passive: true });
+
+  el.addEventListener('touchmove', e => {
+    e.stopPropagation();
+    const t = e.touches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (Math.abs(dx)+Math.abs(dy) > 4) moved = true;
+
+    const fs = freeSpace.getBoundingClientRect();
+    let nx = chipStartX + dx;
+    let ny = chipStartY + dy;
+    const overDisplay = t.clientY > fs.bottom;
+    const tr = trashZone.getBoundingClientRect();
+    const overTrash = t.clientX>=tr.left&&t.clientX<=tr.right&&t.clientY>=tr.top&&t.clientY<=tr.bottom;
+    trashZone.classList.toggle('hover', overTrash);
+
+    if (!overDisplay) {
+      nx = Math.max(0, Math.min(nx, fs.width - el.offsetWidth));
+      ny = Math.max(0, Math.min(ny, fs.height - el.offsetHeight));
+      el.style.left = nx + 'px';
+      el.style.top  = ny + 'px';
+      chip.x = nx; chip.y = ny;
+    }
+  }, { passive: true });
+
+  el.addEventListener('touchend', e => {
+    e.stopPropagation();
+    el.classList.remove('dragging-chip');
+    trashZone.classList.remove('hover');
+
+    const t = e.changedTouches[0];
+    const fs = freeSpace.getBoundingClientRect();
+    const tr = trashZone.getBoundingClientRect();
+    if (t.clientX>=tr.left&&t.clientX<=tr.right&&t.clientY>=tr.top&&t.clientY<=tr.bottom) {
+      el.remove(); chips = chips.filter(c=>c.id!==chip.id); showToast('削除しました'); return;
+    }
+    if (t.clientY > fs.bottom) {
+      current = String(chip.val); justCalc = true; waitingForOperand = false;
+      formulaHistory = 'メモ → ' + fmt(chip.val); updateDisp();
+      el.remove(); chips = chips.filter(c=>c.id!==chip.id);
+      showToast(fmt(chip.val) + ' を電卓に戻しました'); return;
+    }
+    if (!moved) {
+      current = String(chip.val); justCalc = true; waitingForOperand = false;
+      formulaHistory = 'メモ → ' + fmt(chip.val); updateDisp();
+      showToast(fmt(chip.val) + ' を呼び出しました');
+    }
+  });
+
+  el.addEventListener('mousedown', e => {
+    e.stopPropagation();
+    startX = e.clientX; startY = e.clientY;
+    chipStartX = parseFloat(el.style.left);
+    chipStartY = parseFloat(el.style.top);
+    moved = false;
+    el.classList.add('dragging-chip');
+    const mm = ev => {
+      const dx = ev.clientX - startX, dy = ev.clientY - startY;
+      if (Math.abs(dx)+Math.abs(dy)>4) moved=true;
+      const fs = freeSpace.getBoundingClientRect();
+      let nx = Math.max(0, Math.min(chipStartX+dx, fs.width-el.offsetWidth));
+      let ny = Math.max(0, Math.min(chipStartY+dy, fs.height-el.offsetHeight));
+      el.style.left=nx+'px'; el.style.top=ny+'px'; chip.x=nx; chip.y=ny;
+      const tr=trashZone.getBoundingClientRect();
+      trashZone.classList.toggle('hover',ev.clientX>=tr.left&&ev.clientX<=tr.right&&ev.clientY>=tr.top&&ev.clientY<=tr.bottom);
+    };
+    const mu = ev => {
+      el.classList.remove('dragging-chip'); trashZone.classList.remove('hover');
+      document.removeEventListener('mousemove',mm); document.removeEventListener('mouseup',mu);
+      const tr=trashZone.getBoundingClientRect();
+      if(ev.clientX>=tr.left&&ev.clientX<=tr.right&&ev.clientY>=tr.top&&ev.clientY<=tr.bottom){
+        el.remove(); chips=chips.filter(c=>c.id!==chip.id); showToast('削除しました'); return;
+      }
+      if(!moved){ current=String(chip.val); justCalc=true; waitingForOperand=false; formulaHistory='メモ → '+fmt(chip.val); updateDisp(); showToast(fmt(chip.val)+' を呼び出しました'); }
+    };
+    document.addEventListener('mousemove',mm);
+    document.addEventListener('mouseup',mu);
+  });
+}
+
+// ===== DRAG FROM DISPLAY =====
+let dispDragActive = false;
+let dispLongTimer;
+const displayWrap = document.getElementById('displayWrap');
+
+displayWrap.addEventListener('touchstart', e => {
+  const val = parseFloat(current);
+  if (isNaN(val) || current === '0' || current === 'エラー') return;
+  dispLongTimer = setTimeout(() => {
+    dispDragActive = true;
+    displayWrap.classList.add('drag-ready');
+    startDispDrag(val, e.touches[0]);
+  }, 400);
+}, { passive: true });
+displayWrap.addEventListener('touchend', ()=>{ clearTimeout(dispLongTimer); displayWrap.classList.remove('drag-ready'); });
+displayWrap.addEventListener('touchmove', ()=>{ clearTimeout(dispLongTimer); }, { passive: true });
+
+function startDispDrag(val, touch) {
+  ghost.textContent = fmt(val);
+  ghost.style.display = 'block';
+  ghost.style.left = (touch.clientX - 30) + 'px';
+  ghost.style.top  = (touch.clientY - 15) + 'px';
+  dispEl.style.opacity = '0.55';
+
+  const move = e => {
+    const t = e.touches[0];
+    ghost.style.left = (t.clientX-30)+'px'; ghost.style.top  = (t.clientY-15)+'px';
+    const fs = freeSpace.getBoundingClientRect();
+    freeSpace.style.background = (t.clientY>=fs.top&&t.clientY<=fs.bottom) ? 'rgba(76,175,114,0.08)' : '';
+  };
+  const end = e => {
+    const t = e.changedTouches[0];
+    ghost.style.display = 'none'; dispEl.style.opacity = ''; freeSpace.style.background = '';
+    displayWrap.classList.remove('drag-ready'); dispDragActive = false;
+    const fs = freeSpace.getBoundingClientRect();
+    if (t.clientY >= fs.top && t.clientY <= fs.bottom) createChip(val);
+    document.removeEventListener('touchmove', move);
+    document.removeEventListener('touchend', end);
+  };
+  document.addEventListener('touchmove', move, { passive: true });
+  document.addEventListener('touchend', end);
+}
+
+let dispMouseTimer;
+displayWrap.addEventListener('mousedown', e => {
+  const val = parseFloat(current);
+  if (isNaN(val)||current==='0'||current==='エラー') return;
+  dispMouseTimer = setTimeout(()=>{
+    displayWrap.classList.add('drag-ready');
+    ghost.textContent = fmt(val); ghost.style.display='block';
+    ghost.style.left=(e.clientX-30)+'px'; ghost.style.top=(e.clientY-15)+'px';
+    dispEl.style.opacity='0.55';
+    const mm = ev => {
+      ghost.style.left=(ev.clientX-30)+'px'; ghost.style.top=(ev.clientY-15)+'px';
+      const fs=freeSpace.getBoundingClientRect();
+      freeSpace.style.background=(ev.clientY>=fs.top&&ev.clientY<=fs.bottom)?'rgba(76,175,114,0.08)':'';
+    };
+    const mu = ev => {
+      ghost.style.display='none'; dispEl.style.opacity=''; freeSpace.style.background='';
+      displayWrap.classList.remove('drag-ready');
+      document.removeEventListener('mousemove',mm); document.removeEventListener('mouseup',mu);
+      const fs=freeSpace.getBoundingClientRect();
+      if(ev.clientY>=fs.top&&ev.clientY<=fs.bottom) createChip(val);
+    };
+    document.addEventListener('mousemove',mm); document.addEventListener('mouseup',mu);
+  }, 400);
+});
+displayWrap.addEventListener('mouseup',()=>clearTimeout(dispMouseTimer));
+displayWrap.addEventListener('mousemove',()=>clearTimeout(dispMouseTimer));
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e=>{
+  if(e.key>='0'&&e.key<='9') inputNum(e.key);
+  else if(e.key==='.') inputDot();
+  else if(e.key==='+') inputOp('+');
+  else if(e.key==='-') inputOp('−');
+  else if(e.key==='*') inputOp('×');
+  else if(e.key==='/'){ e.preventDefault(); inputOp('÷'); }
+  else if(e.key==='Enter'||e.key==='=') calculate();
+  else if(e.key==='Escape') clearAll();
+  else if(e.key==='Backspace') backspace();
+});
+
+updateDisp();
+</script>
+</body>
+</html>
